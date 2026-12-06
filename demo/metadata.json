@@ -1,0 +1,80 @@
+{
+  "dataset": "Open University Learning Analytics Dataset (OULAD)",
+  "data_kind": "real anonymised historical data",
+  "module": "BBB",
+  "presentation": "2014J",
+  "source": "https://archive.ics.uci.edu/dataset/349/open+university+learning+analytics+dataset",
+  "archive_url": "https://archive.ics.uci.edu/static/public/349/open+university+learning+analytics+dataset.zip",
+  "archive_sha256": "f2ed1902616c1fe8d2824d872c0b7d2d72be435bf0124d077044fe4be2c6d3e4",
+  "license": "CC BY 4.0",
+  "attribution": "Jakub Kuzilek, Martin Hlosta, Zdenek Zdrahal; The Open University",
+  "paper": "https://doi.org/10.1038/sdata.2017.171",
+  "built_at_utc": "2026-12-06T10:01:35.627364+00:00",
+  "engine": "dbt",
+  "validation": {
+    "status": "passed",
+    "contracts": {
+      "status": "passed",
+      "library": "Pandera",
+      "version": "1.0",
+      "tables": {
+        "studentInfo.csv": {
+          "rows": 2292,
+          "columns": 4
+        },
+        "studentVle.csv": {
+          "rows": 438424,
+          "columns": 6
+        },
+        "vle.csv": {
+          "rows": 207,
+          "columns": 4
+        },
+        "courses.csv": {
+          "rows": 1,
+          "columns": 3
+        }
+      }
+    },
+    "checks": [
+      "required fields",
+      "integer fields",
+      "unique dimension keys",
+      "student references",
+      "resource references",
+      "nonnegative clicks",
+      "allowed outcomes",
+      "course length"
+    ],
+    "selected_source_rows": {
+      "studentInfo.csv": 2292,
+      "studentVle.csv": 438424,
+      "vle.csv": 207,
+      "courses.csv": 1
+    },
+    "repeated_activity_rows_preserved": 39297,
+    "pre_course_rows_excluded": 27058,
+    "partial_or_post_course_rows_excluded": 261,
+    "zero_click_rows_excluded": 0,
+    "complete_weeks": 37,
+    "course_length_days": 262
+  },
+  "verification": {
+    "status": "passed",
+    "checks": [
+      "click totals reconcile across four models",
+      "valid rate bounds",
+      "complete weekly calendar",
+      "all enrolled learners preserved",
+      "cohort baseline equals 100%",
+      "weekly movements reconcile with participation and clicks",
+      "weekly retention reconciles with observed cohort follow-up"
+    ]
+  },
+  "duration_seconds": 10.22,
+  "summary": {
+    "enrolled_learners": 2292,
+    "participating_learners": 1880,
+    "total_clicks": 1582971
+  }
+}

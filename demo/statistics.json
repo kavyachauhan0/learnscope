@@ -1,0 +1,49 @@
+{
+  "bands": [
+    {
+      "engagement_band": "01-04 active weeks",
+      "learners": 263,
+      "passed": 6,
+      "pass_share": 0.022813688212927757,
+      "ci_low": 0.010496687314111446,
+      "ci_high": 0.04886987023172665,
+      "small_sample": false
+    },
+    {
+      "engagement_band": "05-12 active weeks",
+      "learners": 381,
+      "passed": 108,
+      "pass_share": 0.28346456692913385,
+      "ci_low": 0.240546913044241,
+      "ci_high": 0.33070510199170394,
+      "small_sample": false
+    },
+    {
+      "engagement_band": "13+ active weeks",
+      "learners": 1236,
+      "passed": 1036,
+      "pass_share": 0.8381877022653722,
+      "ci_low": 0.8166137046533424,
+      "ci_high": 0.8576660543048571,
+      "small_sample": false
+    },
+    {
+      "engagement_band": "No recorded activity",
+      "learners": 412,
+      "passed": 2,
+      "pass_share": 0.0048543689320388345,
+      "ci_low": 0.0013322540429577846,
+      "ci_high": 0.017524593090399523,
+      "small_sample": false
+    }
+  ],
+  "total_learners": 2292,
+  "status": "computed",
+  "p_value": 2.549673686397774e-277,
+  "cramers_v": 0.747440416197045,
+  "warnings": [],
+  "test": "Pearson chi-square",
+  "chi_square": 1280.465166852949,
+  "minimum_expected_count": 130.81151832460733,
+  "interpretation": "Exploratory association in one historical offering. This is not a causal effect. Bands are formed from full-course activity; withdrawal can affect exposure. Wilson intervals assume independent Bernoulli observations within bands. They are model-based intervals, not uncertainty about observed counts or guarantees for other cohorts."
+}

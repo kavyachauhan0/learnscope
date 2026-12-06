@@ -1,0 +1,15 @@
+engagement_band,final_result,learners,mean_active_weeks
+01-04 active weeks,Fail,88,2.647727272727273
+01-04 active weeks,Pass,6,3.5
+01-04 active weeks,Withdrawn,169,2.2958579881656807
+05-12 active weeks,Distinction,3,10.0
+05-12 active weeks,Fail,143,8.083916083916083
+05-12 active weeks,Pass,105,9.323809523809524
+05-12 active weeks,Withdrawn,130,8.138461538461538
+13+ active weeks,Distinction,177,28.819209039548024
+13+ active weeks,Fail,135,19.985185185185184
+13+ active weeks,Pass,859,25.564610011641445
+13+ active weeks,Withdrawn,65,17.16923076923077
+No recorded activity,Fail,25,0.0
+No recorded activity,Pass,2,0.0
+No recorded activity,Withdrawn,385,0.0

@@ -1,0 +1,4 @@
+* text=auto
+# Checksummed demo artifacts must retain identical bytes on Windows and Linux.
+demo/** -text
+*.png binary

@@ -1,0 +1,107 @@
+version: 2
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: students
+        columns:
+          - name: id_student
+            data_tests: [unique, not_null]
+      - name: activity
+        description: Daily learner-resource activity in the selected course offering.
+        columns:
+          - name: id_student
+            data_tests:
+              - not_null
+              - relationships:
+                  arguments: {to: "source('raw', 'students')", field: id_student}
+          - name: id_site
+            data_tests:
+              - not_null
+              - relationships:
+                  arguments: {to: "source('raw', 'resources')", field: id_site}
+      - name: resources
+        columns:
+          - name: id_site
+            data_tests: [unique, not_null]
+      - name: settings
+      - name: weeks
+        columns:
+          - name: course_week
+            data_tests: [unique, not_null]
+models:
+  - name: stg_activity
+    description: Positive daily learner-resource interactions inside complete course weeks.
+    data_tests:
+      - unique:
+          arguments: {column_name: "id_student || ':' || course_day || ':' || id_site"}
+    columns:
+      - name: id_student
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: source('raw', 'students')
+                field: id_student
+  - name: weekly_engagement
+    description: Complete calendar weeks, participation, next-week return, and weekly change.
+    columns:
+      - name: course_week
+        data_tests: [unique, not_null]
+  - name: cohort_retention
+    description: First-active-week cohort retention; unobserved future cells are absent.
+    data_tests:
+      - unique:
+          arguments: {column_name: "cohort_week || ':' || weeks_since_first_activity"}
+    columns:
+      - name: cohort_week
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: "source('raw', 'weeks')", field: course_week}
+      - name: weeks_since_first_activity
+        data_tests: [not_null]
+      - name: retention_rate
+        data_tests: [not_null]
+  - name: learner_summary
+    description: One row per enrolled learner, including learners without recorded activity.
+    columns:
+      - name: id_student
+        data_tests: [unique, not_null]
+      - name: final_result
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [Pass, Distinction, Fail, Withdrawn]
+  - name: resource_usage
+    description: Resource-type clicks and distinct participants for each course week.
+    data_tests:
+      - unique:
+          arguments: {column_name: "course_week || ':' || activity_type"}
+    columns:
+      - name: course_week
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: "source('raw', 'weeks')", field: course_week}
+      - name: activity_type
+        data_tests: [not_null]
+  - name: weekly_transitions
+    description: Adjacent-week activity movements for all enrolled learners; no dropout prediction.
+    columns:
+      - name: course_week
+        data_tests: [unique, not_null]
+  - name: weekly_retention
+    description: >
+      One offset after first observed activity. Sum active learners across cohorts divided by
+      cohort sizes with that much observed follow-up. Reactivation is allowed, so this is
+      period retention rather than continuous survival. Denominators can change by offset.
+    columns:
+      - name: weeks_since_first_activity
+        data_tests: [unique, not_null]
+      - name: active_learners
+        data_tests: [not_null]
+      - name: eligible_learners
+        data_tests: [not_null]
+      - name: retention_rate
+        data_tests: [not_null]

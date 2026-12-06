@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "files": {
+    "weekly_engagement.csv": "1d5e434c3283256c7e8ef8e7a74bd4c05f78a699778c9d9c2d5a039bdaed6a92",
+    "cohort_retention.csv": "0899842fd1757afcd235cadd0cc69d95b61f5f3a9c9a4bdb6ebc75c881e09d9d",
+    "weekly_retention.csv": "91a89d9bb28b007c5dc22dbfdcbff0de6153c95a982b8e76b03f71b8d7bd685e",
+    "resource_usage.csv": "cbdf7f23b19899cf2ae8f75c95688465f5bdaef74750986f675630ec7b101e53",
+    "outcome_comparison.csv": "d7650f5eecd5d8cd6b755d183bd7c0bb79851c4745bb80c57c85475aac3f34fc",
+    "weekly_transitions.csv": "ad2b0df4fe4becba9beb55b01bea5f7fa5cd07daaeff1a7e7f088e90c4da5928",
+    "metadata.json": "078fa9136e8d64fe1b1ecac450fb4f18ef65bdf108be49680a308bdc5d803209",
+    "statistics.json": "328f82daac1c6b35a8b8dfde76921ecc3c25044e24979620addbaffede24e3af",
+    "FINDINGS.md": "c1604e5649f4decf87c90a0728e6a2e8b5e2fd90a6828da51ad3f137ae49711e"
+  }
+}
