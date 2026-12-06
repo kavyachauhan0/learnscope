@@ -5,7 +5,7 @@
 LearnScope turns real Open University activity records into validated SQL reports and an interactive dashboard. Explore weekly participation, returning learners, resource usage, and retention after first activity. It runs on a CPU with no API keys or hosted database.
 
 <!-- release-links:start -->
-[![LearnScope CI](https://github.com/kavyachauhan0/LearnScope/actions/workflows/ci.yml/badge.svg)](https://github.com/kavyachauhan0/LearnScope/actions/workflows/ci.yml)
+[![LearnScope CI](https://github.com/kavyachauhan0/learnscope/actions/workflows/ci.yml/badge.svg)](https://github.com/kavyachauhan0/learnscope/actions/workflows/ci.yml)
 
 **Live dashboard:** pending account publishing; see MANUAL_STEPS.md.
 <!-- release-links:end -->
