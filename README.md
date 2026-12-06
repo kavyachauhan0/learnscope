@@ -7,7 +7,7 @@ LearnScope turns real Open University activity records into validated SQL report
 <!-- release-links:start -->
 [![LearnScope CI](https://github.com/kavyachauhan0/learnscope/actions/workflows/ci.yml/badge.svg)](https://github.com/kavyachauhan0/learnscope/actions/workflows/ci.yml)
 
-**Live dashboard:** pending account publishing; see MANUAL_STEPS.md.
+**Live dashboard:** [https://learnscope.streamlit.app](https://learnscope.streamlit.app)
 <!-- release-links:end -->
 
 The CI badge becomes meaningful after the repository is published and its first workflow runs. It is not a claim that GitHub CI has already executed. Set the real links using `scripts/configure_release.py`.
