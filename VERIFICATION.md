@@ -15,5 +15,13 @@ The original real-data warehouse verification is retained: seven dbt models, 38 
 2,292 enrolled learners and 1,582,971 included clicks. Its pipeline is separate from uploads.
 
 Tableau workbook authoring/publishing remains manual. Empty configuration shows a setup
-message, not a published workbook. Hosted app and latest GitHub CI checks are recorded below
-after updating the remote repository; local checks alone are not proof of remote deployment.
+message, not a published workbook.
+
+## Remote verification
+
+The feature release at commit `55ec7c7` passed [GitHub CI](https://github.com/kavyachauhan0/learnscope/actions/runs/47850470105).
+After waking [the hosted app](https://learnscope.streamlit.app), headless Chromium verified
+the three samples, a synthetic custom upload, the Tableau tab and the ZIP download, with zero
+page errors or Streamlit exceptions. No private/user-supplied data was used for this check.
+The follow-up adds the edited-sample snapshot guard and records this evidence; its CI result
+is available from the repository's current workflow badge.

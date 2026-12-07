@@ -183,7 +183,14 @@ def main():
         )
         try:
             links = json.loads((ROOT / "bi/tableau.json").read_text())
-            url = links.get(source, "") if not uploaded else ""
+            default_sample = (
+                not uploaded
+                and user == mapping["user_id"]
+                and timestamp == mapping["timestamp"]
+                and activity_type == mapping.get("activity_type", "(none)")
+                and tuple(period) == (first, last)
+            )
+            url = links.get(source, "") if default_sample else ""
             if url:
                 embed = tableau_url(url)
                 st.link_button("Open matching sample dashboard", url)
@@ -191,6 +198,10 @@ def main():
             elif uploaded:
                 st.info(
                     "Your upload is analysed privately in this Streamlit session. It is not sent to Tableau. Download the pack and replace the workbook's data locally if you want this analysis in Tableau."
+                )
+            elif not default_sample:
+                st.info(
+                    "Your mapping or dates differ from the published sample snapshot. Export this analysis to refresh your workbook, or restore the sample's default settings to view its published dashboard."
                 )
             else:
                 st.info(

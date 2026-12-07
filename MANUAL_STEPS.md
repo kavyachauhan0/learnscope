@@ -8,6 +8,11 @@ integration tab are implemented. No API keys or database connections are needed.
 Open https://learnscope.streamlit.app after GitHub CI and Streamlit's redeployment finish.
 Use Python 3.13 and entrypoint streamlit_app.py if recreating the deployment.
 
+If Community Cloud shows "This app has gone to sleep", click "Yes, get this app back up!".
+Allow a few minutes. If it does not start, sign in with the GitHub account that owns the
+deployment, open your Streamlit workspace, select LearnScope, and use Manage app > Reboot.
+Confirm the repository is kavyachauhan0/learnscope, branch main, file streamlit_app.py.
+
 ## Your manual BI work
 
 Follow BI_MANUAL_STEPS.md to author and publish the Tableau Public workbooks. Set only real

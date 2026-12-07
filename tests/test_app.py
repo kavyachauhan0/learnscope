@@ -1,3 +1,4 @@
+from datetime import date
 from pathlib import Path
 
 from streamlit.testing.v1 import AppTest
@@ -14,6 +15,10 @@ def test_dashboard_renders_and_filters_without_metric_errors():
     selector.select("Fitness check-ins").run()
     assert not app.exception
     assert app.metric[0].value == "36"
+    app.date_input[0].set_value((date(2026, 1, 5), date(2026, 2, 8)))
+    app.button[0].click().run()
+    assert not app.exception
+    assert any("differ from the published sample snapshot" in notice.value for notice in app.info)
     selector = next(box for box in app.selectbox if box.label == "Dataset")
     selector.select("Upload my CSV").run()
     assert not app.exception

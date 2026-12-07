@@ -65,6 +65,9 @@ Commit and push bi/tableau.json. Streamlit will redeploy and show the link and e
 dashboard for that sample. An Open dashboard button remains available if the embed is blocked
 by your browser or Tableau settings. No account credentials belong in this JSON file.
 
+The embedded view appears only with the sample's original mappings and observation dates.
+Changing those settings shows an export message so a different analysis is not mislabelled.
+
 ## 5. Custom uploads
 
 Uploaded data are analysed immediately by Streamlit, but are not automatically sent to
