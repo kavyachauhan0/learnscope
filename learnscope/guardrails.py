@@ -21,7 +21,7 @@ REPORT_TABLES = (
 REPORT_FILES = tuple(f"{table}.csv" for table in REPORT_TABLES) + (
     "metadata.json",
     "statistics.json",
-    "FINDINGS.md",
+    "FINDINGS.txt",
 )
 MAX_REPORT_BYTES = 2 * 1024 * 1024
 MAX_COMPLETE_WEEKS = 104

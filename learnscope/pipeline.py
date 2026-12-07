@@ -180,7 +180,7 @@ def export_reports(database: Path, destination: Path, metadata: dict) -> None:
 
     bundle = load_bundle(destination, check_manifest=False)
     findings = observations(bundle, 0, metadata["validation"]["complete_weeks"] - 1)
-    (destination / "FINDINGS.md").write_text(
+    (destination / "FINDINGS.txt").write_text(
         "# LearnScope findings\n\n"
         f"Source: OULAD, {metadata['module']} {metadata['presentation']}.\n\n"
         + "\n\n".join(f"{index + 1}. {finding}" for index, finding in enumerate(findings))
@@ -224,7 +224,7 @@ def run(archive: Path, output: Path, module: str, presentation: str, engine: str
         export_reports(database, stage, metadata)
         output.mkdir(parents=True, exist_ok=True)
         for filename in (
-            ["learnscope.duckdb", "metadata.json", "statistics.json", "FINDINGS.md"]
+            ["learnscope.duckdb", "metadata.json", "statistics.json", "FINDINGS.txt"]
             + [f"{name}.csv" for name in EXPORTS]
             + ["manifest.json"]
         ):
@@ -253,7 +253,7 @@ def main() -> None:
             demo = ROOT / "demo"
             demo.mkdir(exist_ok=True)
             for filename in (
-                ["metadata.json", "statistics.json", "FINDINGS.md"]
+                ["metadata.json", "statistics.json", "FINDINGS.txt"]
                 + [f"{name}.csv" for name in EXPORTS]
                 + ["manifest.json"]
             ):

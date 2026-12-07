@@ -13,3 +13,10 @@ __pycache__/
 .env
 .env.*
 .streamlit/secrets.toml
+
+# Keep project guides on this machine; publish only the main README.
+*.md
+*.markdown
+*.MD
+*.MARKDOWN
+!/README.md

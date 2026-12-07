@@ -45,8 +45,8 @@ Users can return after a gap, which means the retention curve can rise.
 | pytest, GitHub Actions | Automated tests and continuous integration |
 | dbt Core, Pandera | Separate OULAD warehouse case study with SQL models and data contracts |
 
-The [original OULAD case study](docs/OULAD_CASE_STUDY.md) retains the real-data pipeline
-and its seven dbt models. Custom uploads use the four SQL reports in [`sql/`](sql/).
+The original OULAD case study retains the real-data pipeline
+and its [seven dbt models](dbt/models/). Custom uploads use the four SQL reports in [`sql/`](sql/).
 
 ## Your own data
 
