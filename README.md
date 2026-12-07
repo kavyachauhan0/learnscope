@@ -1,124 +1,138 @@
 # LearnScope
 
-**Who returns to an online course, and what changes when participation falls?**
+**Turn timestamped user activity into participation, return and retention insights.**
 
-LearnScope turns real Open University activity records into validated SQL reports and an interactive dashboard. Explore weekly participation, returning learners, resource usage, and retention after first activity. It runs on a CPU with no API keys or hosted database.
+[Live application](https://learnscope.streamlit.app) · [![LearnScope CI](https://github.com/kavyachauhan0/learnscope/actions/workflows/ci.yml/badge.svg)](https://github.com/kavyachauhan0/learnscope/actions/workflows/ci.yml)
 
-<!-- release-links:start -->
-[![LearnScope CI](https://github.com/kavyachauhan0/learnscope/actions/workflows/ci.yml/badge.svg)](https://github.com/kavyachauhan0/learnscope/actions/workflows/ci.yml)
+Choose one of three sample datasets or upload your own activity CSV. Map the user ID,
+timestamp and optional activity-type columns, select the observation period, and inspect
+the analysis and its SQL. Download the aggregate results for Tableau.
 
-**Live dashboard:** [https://learnscope.streamlit.app](https://learnscope.streamlit.app)
-<!-- release-links:end -->
+## What you can do
 
-The CI badge becomes meaningful after the repository is published and its first workflow runs. It is not a claim that GitHub CI has already executed. Set the real links using `scripts/configure_release.py`.
+- Try **learning activity**, **fitness check-ins** or **game activity**. These three examples
+  are clearly labelled synthetic data, with independently generated expected answers.
+- Upload a UTF-8 CSV: **10 MiB / 100,000 rows**, with consistent user IDs and ISO timestamps.
+- Analyse weekly active users, next-week returns, retention after first activity,
+  event types, and users staying, pausing, starting or resuming.
+- Inspect the actual SQL and export aggregate reports without raw rows or user IDs.
+- Use a separate **Tableau** tab to export the current analysis and view a matching
+  published sample workbook after completing the manual Tableau setup.
 
-## Key findings
+This is an **activity-data analyser**, not an arbitrary-CSV analyser. No roster is assumed:
+observed users are not total enrolled users. Without outcome labels, the app does not invent
+grades, churn predictions or learning effects.
 
-For **BBB / 2014J**, covering **2,292 enrolled learners**, **438,424 source activity rows**, and **37 complete teaching weeks**:
-
-- **66.9% participation at the peak:** 1,534 learners were active in teaching week 3.
-- **75.5% active one week after first activity:** 1,419 of 1,880 eligible learners, across 15 first-active-week cohorts. This differs from next-week return among currently active learners.
-- **51.8% of recorded clicks were on course content:** 820,650 clicks on `oucontent` resources. Click volume does not establish learning effectiveness.
-
-These are descriptive findings about historical records. The full-course weighted next-week return is **73.3%**, a separate metric. [Computed findings](demo/FINDINGS.md) and [provenance](demo/metadata.json) make the numbers inspectable.
-
-## Architecture
+## Basic workflow
 
 ```mermaid
 flowchart LR
-    A[Raw OULAD CSVs] --> B[Python / pandas validation]
-    B --> C[Pandera contracts]
-    C --> D[Local DuckDB]
-    D --> E[dbt SQL models + tests]
-    E --> F[Verified aggregate reports]
-    F --> G[Streamlit + Plotly dashboard]
-    F --> H[Tableau / Power BI exports]
+    A[Sample or uploaded CSV] --> B[Map columns and observation dates]
+    B --> C[Python / pandas validation]
+    C --> D[DuckDB: four readable SQL reports]
+    D --> E[Streamlit / Plotly analysis]
+    D --> F[Aggregate export for Tableau]
 ```
 
-The deployed app reads only the small bundled reports. The raw download, warehouse build, and dbt run are local development steps, not work repeated on every visit.
-`.gitattributes` preserves the exact bytes of the checksummed demo files across Windows and Linux checkouts.
+SQL runs against an in-memory DuckDB database for the chosen dataset. Table names and queries
+are fixed; uploaded values are not executed as SQL or Python. Raw uploads are not written to
+disk, globally cached, committed to GitHub or automatically sent to Tableau.
 
-## Screenshots
+![Activity analysis](docs/activity-overview.png)
 
-Participation, weekly retention and first-active-week cohorts:
+## Tech stack
 
-![LearnScope participation and retention](docs/participation.png)
+| Tool | Actual use |
+|---|---|
+| Python, pandas | CSV parsing, column mapping, timestamps and validation |
+| DuckDB, SQL | Active users, returns, retention and movement calculations |
+| Streamlit, Plotly | Interactive app, charts, file uploads and downloads |
+| Tableau Public | Optional published BI view, plus current-analysis exports |
+| pytest, GitHub Actions | Metric, upload, integrity and application checks |
+| dbt Core, Pandera, SciPy | Retained offline OULAD case study and its tested warehouse |
 
-Investigating a weekly change:
+The custom-upload workflow uses the SQL files in [`sql/`](sql/); it does **not** pretend
+to run uploaded data through the separate OULAD dbt project.
 
-![Learner movements and resource changes](docs/investigation.png)
+## Run locally
 
-Actual dbt lineage generated from this project's manifest and catalog:
-
-![dbt lineage graph](docs/dbt-lineage.png)
-
-## Run in a few steps
-
-Use **Python 3.13**. From PowerShell:
+Use Python **3.13**:
 
 ```powershell
-git clone https://github.com/kavyachauhan0/LearnScope.git learnscope
+git clone https://github.com/kavyachauhan0/learnscope.git
 Set-Location learnscope
 python -m venv .venv
 & ./.venv/Scripts/python.exe -m pip install -r requirements-dev.txt
 & ./.venv/Scripts/python.exe -m streamlit run streamlit_app.py
 ```
 
-If you already have this folder, start at `python -m venv .venv`. On macOS/Linux use `.venv/bin/python` in place of the PowerShell interpreter invocation. Dashboard-only installations can use `requirements.txt`.
+Dashboard-only installations can use `requirements.txt`. On macOS/Linux, use
+`.venv/bin/python` instead. No API key, trained model, external database or paid service
+is needed for local analysis.
 
-The demo uses real anonymised data and works without downloading the full source archive. No secrets, cloud database, billing account, trained model or LLM are needed.
+## Try the samples
 
-## Retention: what the chart means
+| Sample | Events | Observed users | Complete weeks |
+|---|---:|---:|---:|
+| Learning activity | 164 | 24 | 6 |
+| Fitness check-ins | 246 | 36 | 6 |
+| Game activity | 192 | 30 | 8 |
 
-At offset **N** after a learner's first observed active week:
+The app preselects the samples' correct mappings and observation dates. For uploads, you
+must confirm those settings: the last recorded event alone does not establish when data
+collection ended. Extra columns are ignored.
 
-**Retention = active learners at N / learners in cohorts with N observed follow-up weeks.**
+See [`samples/expected_metrics.json`](samples/expected_metrics.json) to check your own
+calculations. Multiple events in a week count as only one active user. The final week has
+no observed next-week return; retention excludes cohorts without enough follow-up.
+Reactivation is allowed, so a retention curve can rise.
 
-The [weekly_retention model](dbt/models/weekly_retention.sql) weights by eligible learner counts. It does not average cohort percentages. Future unobserved offsets are excluded rather than counted as zero. Learners can resume after a gap, so this period-retention curve can rise. Hover over the line to inspect its changing denominator.
+## Tableau: implemented integration versus manual work
 
-The view uses the full course, independently of the overview's calendar-week filter. It complements the cohort heatmap and the separate next-week-return metric.
+The tab, dataset-specific URL configuration, safe embedding, open-dashboard button and
+current-analysis export are coded. **The Tableau workbooks still require manual authoring
+and publication.** Empty URLs display a setup message rather than a fake dashboard.
 
-## Build, test and inspect dbt docs
+A published Tableau view is a separate snapshot. Selecting another sample loads its own
+configured link. Private uploaded data never silently replaces a public Tableau workbook:
+download its aggregate pack and refresh a workbook yourself if desired.
+
+Follow **[BI_MANUAL_STEPS.md](BI_MANUAL_STEPS.md)**, then put the sample view URLs in
+[`bi/tableau.json`](bi/tableau.json) and push that configuration.
+
+## Verification and deployment
 
 ```powershell
 & ./.venv/Scripts/python.exe -m learnscope.release_check
 & ./.venv/Scripts/python.exe -m pytest -q
 & ./.venv/Scripts/python.exe -m ruff check .
-& ./.venv/Scripts/python.exe -m learnscope.pipeline --bundle-demo
-& ./.venv/Scripts/python.exe -m learnscope.dbt_docs
-& ./.venv/Scripts/python.exe -m http.server 8766 --bind 127.0.0.1 --directory output/dbt-docs
 ```
 
-Open **http://127.0.0.1:8766/** and use the blue lineage-graph control. Generated documentation, its catalog and the local database are in ignored `output/`. The docs screenshot above is from that actual site.
+Deploy `streamlit_app.py` from `main` on Streamlit Community Cloud, with Python 3.13 and no
+secrets. Keep `samples/`, `sql/`, `bi/`, `learnscope/` and the existing `demo/` bundle in Git.
+Do not upload `.venv/`, `.cache/`, `output/` or credentials.
 
-The real-data build passes **38 dbt data tests** across **7 models**. Tests include `unique`, `not_null`, `relationships`, composite-grain uniqueness, accepted outcomes, and metric reconciliation. The fixture suite passes **40 tests**, including exact retention counts, incomplete follow-up, report integrity, and app filtering. [Verification record](VERIFICATION.md)
+Invalid IDs/dates, exact duplicate events and unsupported file sizes are rejected.
+Partial final weeks and out-of-period records are excluded with counts shown. Uploaded
+activity labels are protected against spreadsheet formula execution in exports. Counts
+are descriptive; the app does not determine why participation changed.
 
-[GitHub Actions](.github/workflows/ci.yml) runs lint, the deployment preflight and tests on each push/PR. Tests use small synthetic fixtures; the dashboard uses real data. CI needs no credentials or raw-data download. Its actual remote result appears in the badge after publishing.
+## SQL and dbt evidence
 
-## Tools
+The original warehouse has seven models and 38 dbt data tests, including `unique`,
+`not_null`, `relationships` and metric reconciliation. The Python suite includes both
+the retained warehouse checks and the new activity-upload checks.
 
-| Tool | Purpose |
-|---|---|
-| Python, pandas | Chunked source selection and preparation |
-| SQL, DuckDB, dbt Core | Local analytics warehouse, documented transformations and data tests |
-| Pandera | Executable input contracts and failure reports |
-| Streamlit, Plotly | Interactive dashboard and charts |
-| SciPy | Descriptive association statistics and model-based intervals |
-| pytest, GitHub Actions | Repeatable metric, integrity and application checks |
+![Generated dbt lineage](docs/dbt-lineage.png)
 
-Tableau/Power BI receive the verified CSVs. A native BI workbook has not been authored automatically; [TABLEAU_GUIDE.md](TABLEAU_GUIDE.md) explains that optional step.
+## Original real-data case study
 
-## Deploy and explain
+The repository also retains the original **OULAD** pipeline: 2,292 enrolled learners,
+438,424 source records, seven documented dbt models, data contracts and reconciliation tests.
+Its source preparation, SQL models, generated docs and lineage screenshot remain available
+for studying data engineering: [OULAD case study](docs/OULAD_CASE_STUDY.md),
+[lineage](docs/dbt-lineage.png), [source models](dbt/models/).
 
-- [MANUAL_STEPS.md](MANUAL_STEPS.md): exact GitHub sign-in, publishing, CI badge and Streamlit steps.
-- [DEMO_SCRIPT.md](DEMO_SCRIPT.md): a two-minute project walkthrough and key explanations.
-- [INTERVIEW_NOTES.md](INTERVIEW_NOTES.md): SQL choices and metric definitions.
-- [GUARDRAILS.md](GUARDRAILS.md): input limits, consistency checks, small samples and recovery.
-
-## Data and scope
-
-OULAD by Jakub Kuzilek, Martin Hlosta and Zdenek Zdrahal, The Open University. This project selects and aggregates one offering under **CC BY 4.0**. [Official UCI dataset](https://archive.ics.uci.edu/dataset/349/open+university+learning+analytics+dataset) · [Dataset paper](https://doi.org/10.1038/sdata.2017.171)
-
-An active learner has at least one positive resource click in a complete seven-day teaching week. Pre-course days and the incomplete final week are excluded. Enrolment is a fixed baseline including later withdrawals. Clicks are not study time; outcome comparisons are retrospective associations, not causal effects or individual predictions. Very small cohorts are hidden by default, with full aggregates retained in exports.
-
-The project uses reproducible full builds of a small historical offering. It does not implement incremental processing, scheduled jobs, survival analysis, ML training or LLMs. It is independent of and not endorsed by the dataset providers.
+OULAD attribution: Kuzilek, Hlosta and Zdrahal, The Open University, **CC BY 4.0**.
+[Official dataset](https://archive.ics.uci.edu/dataset/349/open+university+learning+analytics+dataset).
+The three new samples are synthetic; do not describe their findings as real-world impact.

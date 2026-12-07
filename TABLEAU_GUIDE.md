@@ -1,3 +1,7 @@
+> Scope: this document describes the original offline OULAD case study. For the current
+> upload workflow, see [README.md](README.md), [DEMO_SCRIPT.md](DEMO_SCRIPT.md) and
+> [BI_MANUAL_STEPS.md](BI_MANUAL_STEPS.md).
+
 # Tableau worksheet recipe
 
 The app already contains the interactive charts. These instructions reproduce them in Tableau

@@ -1,3 +1,7 @@
+> Scope: this document describes the original offline OULAD case study. For the current
+> upload workflow, see [README.md](README.md), [DEMO_SCRIPT.md](DEMO_SCRIPT.md) and
+> [BI_MANUAL_STEPS.md](BI_MANUAL_STEPS.md).
+
 # Understand LearnScope before presenting it
 
 ## Thirty-second explanation

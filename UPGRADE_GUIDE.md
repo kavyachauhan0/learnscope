@@ -1,3 +1,7 @@
+> Scope: this document describes the original offline OULAD case study. For the current
+> upload workflow, see [README.md](README.md), [DEMO_SCRIPT.md](DEMO_SCRIPT.md) and
+> [BI_MANUAL_STEPS.md](BI_MANUAL_STEPS.md).
+
 # The focused upgrade: what to learn in two days
 
 LearnScope now has three additions on top of the existing SQL pipeline and dashboard.
