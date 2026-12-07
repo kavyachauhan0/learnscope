@@ -205,7 +205,7 @@ def main():
                 )
             else:
                 st.info(
-                    "The Tableau workbook for this sample has not been published yet. Follow BI_MANUAL_STEPS.md, then add its view URL to bi/tableau.json."
+                    "Download the data pack above, extract its CSV files, and upload them to Tableau manually to create your own dashboard. Publishing and embedding sample dashboards in this app is planned as future work."
                 )
         except (OSError, ValueError, AttributeError) as error:
             st.warning(f"The Tableau link needs configuration: {error}")

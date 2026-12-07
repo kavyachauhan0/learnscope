@@ -18,7 +18,6 @@ downloadable reports for learning platforms, fitness check-ins and gaming activi
 - Measures retention by tracking activity N weeks after each user's first observed week.
 - Breaks down event types and shows users staying active, pausing, starting or resuming.
 - Lets you inspect the SQL behind each report and download aggregate results.
-- Includes a separate Tableau tab for BI exports and published sample dashboards once configured.
 
 **Try this:** Select Learning activity, explore the Retention tab, then switch to Fitness
 check-ins to compare participation patterns across the samples.
@@ -30,7 +29,7 @@ check-ins to compare participation patterns across the samples.
 3. **Calculate:** Four SQL reports run in an in-memory DuckDB database to summarise activity,
    returns, retention and changes between weeks.
 4. **Explore and export:** Streamlit displays Plotly charts and tables; aggregate reports can
-   be downloaded for further analysis or a Tableau workbook.
+   be downloaded as CSV files for further analysis.
 
 A user counts once per active week, regardless of event volume. Retention includes only
 users with enough observed follow-up time, so incomplete follow-up is not counted as inactivity.
@@ -43,7 +42,6 @@ Users can return after a gap, which means the retention curve can rise.
 | Python, pandas | CSV preparation, column mapping and validation |
 | SQL, DuckDB | Weekly activity, returns, retention and movement calculations |
 | Streamlit, Plotly | Interactive dashboard, charts, uploads and downloads |
-| Tableau Public | Aggregate exports and optional embedded sample dashboards |
 | pytest, GitHub Actions | Automated tests and continuous integration |
 | dbt Core, Pandera | Separate OULAD warehouse case study with SQL models and data contracts |
 
@@ -59,12 +57,3 @@ Files can contain up to **100,000 rows** and must be no larger than **10 MiB**.
 Confirm the actual observation period before analysing. The app uses complete seven-day
 weeks and reports excluded records. Observed users are people present in the activity log;
 they are not a total registered-user count. The results describe activity patterns, not their causes.
-
-## Tableau integration
-
-The Tableau tab exports the current analysis and can embed a published workbook for each
-sample. Workbook creation and publishing are manual: follow
-[BI_MANUAL_STEPS.md](BI_MANUAL_STEPS.md), then add the view URLs to `bi/tableau.json`.
-
-Published Tableau views are snapshots. Streamlit charts update directly for supported
-uploads; uploading a CSV does not automatically send it to Tableau or refresh a public workbook.
