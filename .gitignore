@@ -13,3 +13,11 @@ __pycache__/
 .env
 .env.*
 .streamlit/secrets.toml
+
+# Keep personal project guides local; retain the README and required data report.
+*.md
+*.markdown
+*.MD
+*.MARKDOWN
+!/README.md
+!/demo/FINDINGS.md

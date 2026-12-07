@@ -1,4 +1,4 @@
-# Runtime dependencies for Streamlit Community Cloud (Python 3.13).
+# Pinned runtime dependencies for the LearnScope dashboard (Python 3.13).
 pandas==3.1.2
 duckdb==2.0.1
 streamlit==1.68.0
